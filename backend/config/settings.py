@@ -8,7 +8,7 @@ load_dotenv(BASE_DIR / ".env")
 DEBUG = os.getenv("DJANGO_DEBUG", "true").lower() == "true"
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "local-development-only" if DEBUG else "")
 ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
-CORS_ALLOWED_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173",  "https://weather-aware-truck-routing.vercel.app", "https://weather-aware-truck-routing-ibe0tf94a.vercel.app",]
+CORS_ALLOWED_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173",  "https://weather-aware-truck-routing.vercel.app", "https://weather-aware-truck-routing-ibe0tf94a.vercel.app", "https://weather-aware-truck-routing-kappa-six.vercel.app",]
 INSTALLED_APPS = [
     "django.contrib.auth",
     "django.contrib.contenttypes",
