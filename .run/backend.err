@@ -1,0 +1,14 @@
+[27/Dec/2026 23:42:21] "GET /api/health/ HTTP/1.1" 200 15
+[28/Dec/2026 00:31:59] "GET /api/health/ HTTP/1.1" 200 15
+[28/Dec/2026 01:40:28] "GET /api/health/ HTTP/1.1" 200 15
+[28/Dec/2026 01:40:31] "GET /api/health/ HTTP/1.1" 200 15
+Bad Gateway: /api/geocode/
+[28/Dec/2026 01:40:42] "GET /api/geocode/?q=chic HTTP/1.1" 502 57
+Bad Gateway: /api/geocode/
+[28/Dec/2026 01:40:44] "GET /api/geocode/?q=chica HTTP/1.1" 502 57
+[28/Dec/2026 02:23:31] "GET /api/health/ HTTP/1.1" 200 15
+[28/Dec/2026 02:23:36] "OPTIONS /api/trip-analysis/ HTTP/1.1" 200 0
+Bad Gateway: /api/trip-analysis/
+[28/Dec/2026 02:23:37] "POST /api/trip-analysis/ HTTP/1.1" 502 75
+Bad Gateway: /api/geocode/
+[28/Dec/2026 02:23:56] "GET /api/geocode/?q=fdj HTTP/1.1" 502 57

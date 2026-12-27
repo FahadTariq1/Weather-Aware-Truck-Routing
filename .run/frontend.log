@@ -4,3 +4,6 @@
 
   ➜  Local:   http://127.0.0.1:5173/
 11:24:05 PM [vite] (client) [optimizer] scanning dependencies...
+12:31:58 AM [vite] (client) hmr update /src/style.css
+12:31:58 AM [vite] (client) page reload src/api.js
+12:31:58 AM [vite] (client) hmr update /src/style.css

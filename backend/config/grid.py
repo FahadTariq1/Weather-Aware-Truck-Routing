@@ -1,3 +1,4 @@
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from math import ceil, cos, floor, hypot, radians
@@ -9,7 +10,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from .risk import assess
-from .weather import forecast_rows, sample
+from .weather import diagnostic_sample, forecast_rows, logger
 
 
 def corridor(routes):
@@ -63,17 +64,23 @@ def forecast_grid(grid):
     if start.date() <= limit:
         def batch(index):
             group = points[index:index+50]
-            rows = forecast_rows(group, start.date(), min(limit, (hours[-1]+timedelta(hours=1)).date()))
+            end = min(limit, (hours[-1]+timedelta(hours=1)).date())
+            rows = forecast_rows(group, start.date(), end, "grid")
+            issues = Counter()
             for j, row in enumerate(rows):
                 for i, hour in enumerate(hours):
-                    try:
-                        weather = sample(row["hourly"], hour)
-                    except (KeyError, TypeError, IndexError, ValueError, AttributeError):
+                    weather = diagnostic_sample(row, hour, issues)
+                    if weather is None:
                         continue
                     values[index+j][i] = assess(weather, grid["load"])["score"]
+            if issues:
+                logger.warning("weather source=grid rows=%d issues=%s", len(rows), dict(issues))
 
         with ThreadPoolExecutor(max_workers=4) as pool:
             list(pool.map(batch, range(0, len(points), 50)))
+    if not any(any(row) for row in values):
+        logger.warning("weather source=grid all_null=true start_utc=%s limit_utc=%s points=%d",
+                       start.date(), limit, len(points))
     return dict(points=points, size=grid["size"], spacing=grid["spacing"],
                 hours=[h.isoformat() for h in hours], scores=values)
 
