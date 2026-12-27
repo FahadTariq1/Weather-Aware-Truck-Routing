@@ -4,4 +4,5 @@
 !index.html
 !package.json
 !postcss.config.js
+!vite.config.js
 !nginx.conf
