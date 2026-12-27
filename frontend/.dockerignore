@@ -1,0 +1,7 @@
+*
+!src/
+!src/**
+!index.html
+!package.json
+!postcss.config.js
+!nginx.conf

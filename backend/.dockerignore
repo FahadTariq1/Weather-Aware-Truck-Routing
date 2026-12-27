@@ -1,0 +1,8 @@
+*
+!config/
+!config/*.py
+!manage.py
+!requirements.txt
+!docker_start.py
+config/__pycache__/
+config/test*.py

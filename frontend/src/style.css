@@ -1,0 +1,197 @@
+@import "tailwindcss";
+:root{color-scheme:dark;font:15px/1.45 "Segoe UI",sans-serif;color:#f2f7ff;background:#0b121d;--mint:#bbf674;--dim:#a2b3c9;--edge:#29394d;--panel:#141f2e}
+body{background:radial-gradient(ellipse at 80% 10%,#162a40,transparent 56%);min-height:100vh}
+.wrap{width:min(1320px,94%);margin:auto}
+header{background:#0c1521da;border-bottom:1px solid var(--edge)}
+.bar,.tools,h1,.primary,.metrics,.legend,.player{display:flex;align-items:center;gap:12px}
+.bar,.detail{justify-content:space-between;flex-wrap:wrap}
+header .bar{padding:15px 0}
+h1,h2,h3{font-weight:680;letter-spacing:-.035em}
+h1{font-size:24px}
+h2{font-size:clamp(24px,2.6vw,38px);margin:4px 0}
+h3{font-size:19px}
+em{color:var(--mint);font-style:normal}
+p,small,.health,.metrics,footer,.player div button{color:var(--dim);font-size:13px}
+.heading{margin:24px 0}
+.heading p{font-size:15px}
+.eyebrow{font-size:11px;letter-spacing:.18em;color:#96afcc;font-weight:700}
+.eyebrow span,.badge{font-weight:600;font-size:12px;letter-spacing:0;border-radius:20px;padding:4px 9px}
+.eyebrow span{background:#f4bd5320;color:#ffd391;margin-left:6px}
+.badge{background:#bbf67419;color:var(--mint)}
+button,.options label,input[type=range]{cursor:pointer}
+button{transition:transform .2s,background-color .2s,border-color .2s,color .2s}
+button:hover{color:white}
+button:active{transform:scale(.97)}
+:focus-visible,.options label:focus-within{outline:2px solid #85d7ff;outline-offset:3px}
+.primary,.player>button{background:var(--mint);color:#122413;font-weight:700;justify-content:center;border-radius:12px;padding:13px 21px}
+.primary:hover,.player>button:hover{color:#10220d;background:#d4ff9c;transform:translateY(-2px)}
+.ghost,.notice{border:1px solid var(--edge);padding:8px 12px;border-radius:10px;font-size:13px}
+.notice{margin-bottom:16px;text-align:left}
+.panel,.card{background:var(--panel);border:1px solid var(--edge);border-radius:20px;overflow:hidden}
+.card{text-align:left;display:grid;gap:6px;padding:16px 19px;flex:1 0 auto;border-radius:16px}
+.card strong{font-size:17px}
+i{display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%;background:var(--route)}
+.card:hover,.ghost:hover{background:#213349}
+.card:hover{transform:translateY(-2px)}
+.card[aria-pressed=true]{border-color:var(--route);background:linear-gradient(110deg,color-mix(in srgb,var(--route) 13%,var(--panel)),var(--panel))}
+.duration{font-size:24px;font-weight:650;letter-spacing:-.03em}
+.duration small{font-size:16px;font-weight:450;letter-spacing:0}
+.metrics{gap:7px}
+output{font-size:14px;color:var(--mint)}
+.player{margin-top:8px;gap:17px}
+.player>button{padding:0;width:38px;height:38px;border-radius:50%}
+.player>div{flex:1}
+input[type=range]{width:100%;accent-color:var(--mint);display:block}
+.player div button{padding-top:3px}
+footer{padding:22px 0}
+.legend{flex-wrap:wrap}
+dialog{margin:auto;border-radius:20px;width:min(440px,95%);background:none}
+dialog[open]{animation:enter .25s ease}
+dialog::backdrop{background:#020b16ab;backdrop-filter:blur(7px)}
+form{display:grid;gap:14px;padding:22px}
+form h2{font-size:23px}
+.addressHint:not(:empty){margin-top:8px}
+label,legend{display:block;min-width:0;font-size:14px;font-weight:600}
+label input:not([type=radio]),.options span{width:100%;display:block;padding:10px;border-radius:9px;margin-top:5px;font-weight:400;background:#0c1624;border:1px solid #34465e}
+.pair,.options{display:flex;gap:10px}
+.pair label,.options label{flex:1;position:relative}
+.options input{position:absolute;opacity:0}
+.options span{text-align:center}
+.options :checked+span{border-color:var(--mint);color:var(--mint)}
+form small{color:#ffae91}
+small:empty{display:none}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}}
+@keyframes float{to{transform:translateX(12px)}}
+.drift{animation:float 7s ease-in-out infinite alternate}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
+@media(max-width:880px){
+  .card{padding:12px;align-content:start}
+  .card .bar{gap:4px}
+  .duration small,.metrics{font-size:12px}
+}
+@media(max-width:680px){
+  header .bar{padding:12px 0}
+  .health{display:none}
+  .heading{margin:18px 0}
+  .heading p{font-size:13px}
+  .primary{padding:10px 15px;font-size:14px}
+  .card{grid-template-columns:1fr 1fr;align-items:center;padding:10px 14px;gap:2px}
+  .card .bar{display:block}
+  .card strong,.badge,.metrics{display:block}
+  .badge{width:max-content;font-size:11px;padding:1px 6px}
+  .duration,.metrics{text-align:right}
+  .duration{font-size:18px}
+  .metrics{grid-column:2;line-height:1.1}
+  .top,.checkpoints,.timeline{padding:12px}
+  h3{font-size:16px}
+  .legend{gap:7px}
+}
+@media(max-width:370px){.pair{display:grid;grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.locations{padding:20px;margin-bottom:24px}
+.locations p{margin:8px 0;overflow-wrap:anywhere}
+.locations strong,.locations button{color:var(--mint);margin-right:8px}
+.leafletHost{height:clamp(330px,56vh,660px);border-radius:14px;background:#203447;margin:14px 0;color-scheme:light;isolation:isolate}
+.pin{background:#0756c4;color:white;font:bold 16px/30px sans-serif;text-align:center;border-radius:50%;border:2px solid white;box-shadow:0 2px 8px #0006}
+.pin1{background:#a52f61}
+.heading>div{min-width:0;flex:1 1 60%;overflow-wrap:anywhere}
+.results button{display:block;text-align:left;width:100%;padding:8px;border-radius:7px;font-size:14px}
+.results button:hover,.results [aria-selected=true]{background:#304965}
+dialog{overflow:auto}
+dialog form.panel{overflow:visible}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,276px),1fr));gap:12px}
+.choices .card{grid-template-columns:1fr;text-align:left}
+.choices .duration{text-align:left}
+.locations .choices .card{margin:0;color:white}
+.locations .primary{color:#142619;margin:0}
+.locations .primary:disabled{opacity:.7;cursor:progress}
+.locations .problem{color:#ffbd8f}
+.selectedRoute{animation:routeFocus .6s ease-out;filter:drop-shadow(0 1px 2px #0a143875)}
+@keyframes routeFocus{from{stroke-width:13px;stroke-opacity:.4}}
+.weatherPoint span{display:grid;place-items:center;color:#121827;font-weight:800;width:100%;height:100%;border-radius:50%;border:3px solid white;box-shadow:0 1px 6px #122438aa}
+.weatherPoint:hover span,.weatherPoint:focus span{transform:scale(1.3)}
+.weatherPopup{white-space:pre-line;font:14px/1.55 "Segoe UI",sans-serif;color:#162335}
+.stops{margin:20px 0}
+.stops a{text-decoration:underline}
+.stops .legend,.riskCounts{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin:8px 0}
+.stopList{max-height:340px;overflow:auto;border-block:1px solid var(--edge);margin:12px 0}
+.locations .stopList button{display:grid;grid-template-columns:1fr 2.2fr 1fr;align-items:center;gap:10px;text-align:left;color:white;font-size:14px;width:100%;padding:13px;border-bottom:1px solid var(--edge)}
+.stopList button:hover{background:#22364e}
+.stopList button small{display:block}
+@media(max-width:760px){.locations .stopList button{grid-template-columns:1fr 1fr}.stopList button span:nth-child(2){grid-row:2;grid-column:1/-1}}
+.verdict,.forecast{border-radius:14px;padding:16px 18px;background:#1b2b40;margin:15px 0;border:1px solid #334a65}
+.verdict strong{font-size:18px}
+.verdict p{color:#e0ebfb}
+.locations .forecast button{margin:0}
+.locations .player>button{color:#152411}
+.forecast .legend{margin-top:9px;font-size:13px}
+.forecast label{display:flex;gap:10px;align-items:center;cursor:pointer}
+.forecast input[type=checkbox]{width:18px;height:18px;accent-color:var(--mint)}
+.locations .choices .card{min-width:0}
+@media(max-width:600px){
+  .forecast,.locations{padding:12px}
+  .forecast .legend{gap:6px 10px}
+  .locations .choices .card .duration{text-align:left}
+}
+.heading{position:relative;isolation:isolate;overflow:hidden;padding:26px;border-radius:22px;background:linear-gradient(115deg,#192f49,#14263a);border:1px solid #2b4159;min-height:155px}
+.heading .tripText{flex:1;max-width:60%;text-shadow:0 2px 10px #0b1529}
+.scene{position:absolute;inset:0 0 0 auto;width:min(48%,400px);height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 45%)}
+.heading .primary{align-self:flex-start;box-shadow:0 4px 20px #14253c44}
+.truckRide{transform:translate(234px,122px);animation:ride 1.5s ease-in-out infinite}
+.roadMarks{animation:lanes .8s linear infinite}
+@keyframes ride{50%{transform:translate(235px,120px)}}
+@keyframes lanes{to{stroke-dashoffset:-11}}
+form .invalid{color:#ffb799}
+form button:disabled{opacity:.5;cursor:not-allowed}
+.searchTrack{height:4px;background:#31445a;border-radius:9px;overflow:hidden}
+.searchTrack:before{content:'';display:block;height:100%;width:38%;background:linear-gradient(90deg,transparent,#bbf674,transparent);animation:sweep 1.6s ease-in-out infinite}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(270%)}}
+.verdict,.choices .card,.forecast,.stops{animation:enter .35s ease-out backwards}
+.choices .card:nth-child(2){animation-delay:.08s}
+.choices .card:nth-child(3){animation-delay:.16s}
+.hazard span{animation:alertRing 2.4s ease-out infinite}
+@keyframes alertRing{0%{box-shadow:0 0 0 0 #ff673bce}90%,100%{box-shadow:0 0 0 10px #ff673b00}}
+@media(max-width:760px){
+  .heading{padding:16px;align-items:flex-start;flex-direction:column}
+  .heading .tripText{max-width:100%;width:100%;flex:auto}
+  .scene{width:min(62%,220px);height:104px;top:auto;bottom:0;mask-image:linear-gradient(90deg,transparent,#000 65%)}
+  .heading .primary{margin-top:18px}
+}
+.routeTruck,.routeTruck svg{pointer-events:none!important}
+.routeTruck svg{filter:drop-shadow(0 3px 3px #0a152f77);transform-origin:center}
+.truckControls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:14px}
+.truckMeter{flex:1;min-width:50px;overflow:hidden;background:#35455b;border-radius:4px}
+.truckMeter div{height:4px;background:var(--mint);transform-origin:left;transform:scaleX(0)}
+.locations .truckControls button{margin:0;padding:6px 11px;border-radius:9px;background:#243448}
+.locations .truckControls button:hover{background:#334b64}
+@media(max-width:560px){.truckMeter{order:2;flex-basis:100%}.truckControls{gap:6px}}
+.routeTruck svg{overflow:visible}
+.forecastTile{transition:fill .42s ease,fill-opacity .42s ease}
+.leaflet-overlay-pane path.leaflet-interactive{transition:stroke-width .28s ease,stroke-opacity .28s ease}
+.weatherPoint span{transition:transform .22s ease}
+.selectedStop span{outline:3px solid #162d48;outline-offset:2px;transform:scale(1.15)}
+.weatherPopup,.reading{animation:enter .25s ease-out}
+.riskRibbon{display:flex;height:6px;gap:2px;overflow:hidden;border-radius:8px;transform-origin:left;animation:revealRisk .75s ease-out}
+@keyframes revealRisk{from{transform:scaleX(0)}}
+.routeWeather{display:grid;grid-template-columns:128px 1fr auto;gap:14px;align-items:center;border-radius:15px;background:linear-gradient(110deg,#214269,#17293f 45%,#1b2c40);padding:12px 18px 12px 4px;border-left:4px solid var(--risk);transition:border-color .4s}
+.routeWeather svg{width:100%}
+.routeWeather small{display:block;margin:3px 0}
+.routeWeather .reading div{font-size:14px;color:#d3e4ff}
+.routeWeather b{color:var(--risk);transition:color .4s}
+.breeze path{stroke-dasharray:68 122;animation:gust var(--breeze) linear infinite}
+.breeze path:nth-child(2){animation-delay:calc(var(--breeze)*-.38)}
+.breeze path:nth-child(3){animation-delay:calc(var(--breeze)*-.65)}
+.rainCloud{animation:cloudDrift 3.2s ease-in-out infinite alternate}
+.rainfall{animation:showers .86s linear infinite}
+.snowfall{animation:flurries 2.4s linear infinite}
+@keyframes gust{to{stroke-dashoffset:-190}}
+@keyframes cloudDrift{from{transform:translate(-3px,0)}to{transform:translate(4px,-3px)}}
+@keyframes showers{0%{opacity:0}18%{opacity:1}to{transform:translate(-10px,26px);opacity:0}}
+@keyframes flurries{0%{opacity:0}20%{opacity:1}55%{transform:translate(-6px,18px)}to{transform:translate(5px,36px);opacity:0}}
+.still .snowfall:nth-child(odd),.still .rainfall:nth-child(odd){transform:translate(-3px,16px)}
+@media(max-width:680px){
+  .routeWeather{grid-template-columns:84px 1fr;gap:6px;padding:12px 8px}
+  .routeWeather b{grid-column:2;font-size:14px}
+  .routeWeather .reading div{font-size:13px}
+}
